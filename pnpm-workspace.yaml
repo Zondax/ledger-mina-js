@@ -3,6 +3,16 @@ allowBuilds:
   # builds from source on request, and the prebuilt binary is used otherwise.
   "@parcel/watcher": false
 
+# Patched versions of packages that upstream still pins to a release with a
+# known advisory. They only apply to installs in this repo, not to projects
+# that depend on this package.
+overrides:
+  # jest 30 still asks for glob 10 and 13; the fix is in glob 14
+  "glob@<14.0.6": ^14.0.6
+  # test-exclude (jest) and @typescript-eslint/typescript-estree 8.56 (pinned by
+  # eslint-plugin-tsdoc) ask for minimatch 10; the fix is in minimatch 11
+  "minimatch@>=9.0.0 <11.0.8": ^11.0.8
+
 # First-party: pnpm 11+'s default 24h gate would fail CI until the tarball ages.
 minimumReleaseAgeExclude:
   - "@zondax/ledger-js"
